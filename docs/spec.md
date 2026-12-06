@@ -225,7 +225,7 @@ Contacts also have a status filter: All, Lead, Qualified or Customer, each with 
 |---|---|
 | Instrument Sans | All interface text |
 | JetBrains Mono | Money, dates, percentages and counts, in tables, cards and figures |
-| Instrument Serif | Sparingly: the dashboard greeting and empty states |
+| Instrument Serif | Sparingly: empty states |
 
 **Colors**
 
@@ -266,8 +266,9 @@ Every text color is checked at the build for 4.5:1 on its background.
 **Charts**
 
 - **Revenue won (line):** a `sea-green-text` line, 2.5px, with dots on each month, over a flat Sea Green tint. No gradient.
-- **Deals won and lost (bars):** won in Sea Green, lost in Lost grey.
-- **Funnel:** centered horizontal bars in the stage colors.
+- **Deals won and lost (bars):** won in Midnight, lost in Lost grey.
+- **Funnel:** stepped vertical bars in the stage colors, New to Won.
+- **Pipeline split:** a thin bar split by stage, with each open stage's share of the value under it.
 - **Gridlines:** pale and horizontal only. Axis labels in `ink-muted`.
 - **Tooltips:** every chart shows the exact figure on hover.
 
@@ -289,62 +290,65 @@ Every text color is checked at the build for 4.5:1 on its background.
 
 ### 2.2 App shell
 
-- **Sidebar:** Midnight, on the left, always visible.
-  - At the top, the Accountable name and a Sea Green mark.
-  - The pages, in order of daily use: Dashboard, Pipeline, Deals, Contacts, Organizations. Each has a lucide icon and its name in Sea Mist.
-  - The current page has a Sea Green rounded fill with Midnight icon and text.
+- **Sidebar:** a narrow Midnight icon rail, 84px wide, on the left and always visible, as in mockup 2. It doesn't collapse or expand.
+  - At the top, a 40px Sea Green square with a Midnight "A".
+  - The pages, in order of daily use: Dashboard, Pipeline, Deals, Contacts, Orgs. Each is a lucide icon with its short name under it in Sea Mist, 11px. "Orgs" shows "Organizations" on hover and to screen readers.
+  - The current page is a Sea Green rounded square with a Midnight icon and label.
 - **Content:** 24px padding at the sides. Each page opens with a header row: the title on the left and its actions on the right. No top bar.
 - **Addresses:** every page has its own address, such as `/deals/12`, so the back button and a refresh land where you were.
 
 ### 2.3 Screens
 
-**Dashboard**
+**Dashboard.** As in mockup 2 (`docs/mockups/2-compact-rail-dashboard.png`).
 
 ```
-+--------+-----------------------------------------------------------------+
-| Accnt  | SUNDAY, DEC 6, 2026                                             |
-|        | Good evening                                                    |
-|[Dash]  | +-----------+ +-----------+ +-----------+ +-----------+         |
-| Pipe   | | Won this  | | Open      | | Expected  | | Late      |         |
-| Deals  | | month     | | pipeline  | | revenue   | | deals     |         |
-| Conts  | | $48,000   | | $612,000  | | $231,400  | | 4 $96,000 |         |
-| Orgs   | +-----------+ +-----------+ +-----------+ +-----------+         |
-|        | +----------------------------------+ +------------------------+ |
-|        | | Revenue won, last 6 months (line)| | Follow-ups             | |
-|        | +----------------------------------+ | OVERDUE . 3            | |
-|        | +----------------------------------+ | [ ] Send the quote ... | |
-|        | | Deals won and lost (bars)        | | NEXT 14 DAYS . 5       | |
-|        | +----------------------------------+ | [ ] Call back ...      | |
-|        | +----------------------------------+ +------------------------+ |
-|        | | Sales funnel: New -> Won         | | Recent activity        | |
-|        | +----------------------------------+ +------------------------+ |
-+--------+-----------------------------------------------------------------+
++----+---------------------------------------------------------------------+
+| A  | Dashboard [Sun, Dec 6, 2026]                           [+ New deal] |
+|    | +-----------------------------------------------------------------+ |
+|Dash| | Won this month   | Revenue won, last 6 months (line)            | |
+|    | | $48,000          |                                              | |
+|Pipe| | $26,500 less     |                                              | |
+|    | | Won in 6 months  |                                              | |
+|Deal| | $321,000 . 10/4  |                                              | |
+|    | +-----------------------------------------------------------------+ |
+|Cont| +--------------------+ +----------------+ +----------------------+ |
+|    | | Open pipeline      | | Deals won and  | |[Follow-ups|Recent]   | |
+|Orgs| | $612k $276k Late 4 | | lost (bars)    | | OVERDUE              | |
+|    | | [==|===|====|===]  | |                | | [ ] Send the quote   | |
+|    | | Sales funnel       | |                | | NEXT 14 DAYS         | |
+|    | | (stepped bars)     | |                | | LATEST (2 entries)   | |
+|    | +--------------------+ +----------------+ +----------------------+ |
++----+---------------------------------------------------------------------+
 ```
 
-- **Greeting:** the weekday and date in small JetBrains Mono capitals, then "Good morning", "Good afternoon" or "Good evening" in Instrument Serif, about 40px.
-- **Figure tiles:** Revenue won this month (with the change from last month), Open pipeline (with the number of open deals), Expected revenue ("Value × probability of close") and Late deals in `raspberry-dark` when there are any. Each tile links to the page behind it: Late deals opens Deals sorted by close date.
-- **Left column:** the line chart, the bar chart and the funnel, each in its own panel.
-- **Right column,** about 400px:
-  - **Follow-ups:** "Overdue" in `raspberry-dark` with an alert icon, each row with a Raspberry-tinted chip such as "6 days". Then "Next 14 days", each row with its date or "Today". Each row has a checkbox, the description and the contact or deal as a link. Ticking it marks it done and it leaves the list.
-  - **Recent activity:** each row has a round icon for the type, the description or "Moved from X to Y", the record as a link, and the date and time.
+- **Header row:** the title "Dashboard", today's date as a chip, and the New deal button on the right.
+- **Revenue panel,** across the full width:
+  - on the left: "Won this month" in large figures, with the change from last month under it (`raspberry-dark` when it's lower, `sea-green-text` when it's higher). Then "Won in the last 6 months", with how many deals were won and lost.
+  - on the right: the Revenue won line chart, one point a month.
+- **Three panels below:**
+  - **Open pipeline:** value, expected revenue, and late deals with their value in `raspberry-dark`. Under them, a bar split by stage with each open stage's share of the value. Then the sales funnel, as stepped vertical bars from New to Won in the stage colors, each with its value above and its name and deal count below. Late deals links to Deals sorted by close date.
+  - **Deals won and lost:** the bar chart, won in Midnight and lost in Lost grey, side by side for each month.
+  - **Follow-ups and recent activity,** as two tabs:
+    - **Follow-ups** (the default, with the open count in the tab): "Overdue" in `raspberry-dark`, each row with a Raspberry-tinted chip such as "9d late". Then "Next 14 days", each row with its date or "Today". Each row has a checkbox, the description and the contact or deal as a link. Ticking it marks it done and it leaves the list. Under them, "Latest": the two most recent entries of recent activity.
+    - **Recent activity:** the 10 latest entries, each with an icon for the type, the description or "Moved from X to Y", the record as a link, and the date.
 - **Live:** marking a deal won, or logging a follow-up anywhere, shows on the dashboard the next time it opens, with no reload.
 
-**Pipeline**
+**Pipeline.** As in mockup 1, with the rail from mockup 2 (`docs/mockups/4-chosen-pipeline-pipeline.png`).
 
 ```
-+--------+-----------------------------------------------------------------+
-| Accnt  | Pipeline  [16 open deals]               [Search] [+ New deal]   |
-|        | +-------------------------------------------------------------+ |
-| Dash   | | Open pipeline $612,000   Expected revenue $231,400   Late 4 | |
-|[Pipe]  | +-------------------------------------------------------------+ |
-| Deals  | +-------+ +-------+ +-------+ +-------+ +-------+ +-------+     |
-| Conts  | |New 5 +| |Qual 4+| |Prop 4+| |Neg 3 +| |Won  + | |Lost + |     |
-| Orgs   | |$98,000| |$154k  | |  ...  | |  ...  | |Last 6 | |Last 6 |     |
-|        | |Exp ...| |Exp ...| |       | |       | |months | |months |     |
-|        | |+-----+| |       | |       | |       | |+-----+| |       |     |
-|        | ||Card || |       | |       | |       | ||Card || |       |     |
-|        | |+-----+| |       | |       | |       | |+-----+| |       |     |
-+--------+-----------------------------------------------------------------+
++----+---------------------------------------------------------------------+
+| A  | Pipeline  [16 open deals]                   [Search] [+ New deal]   |
+|    | +-----------------------------------------------------------------+ |
+|Dash| | Open pipeline $612,000   Expected revenue $276,300   Late 4     | |
+|    | +-----------------------------------------------------------------+ |
+|Pipe| +--------+ +--------+ +--------+ +--------+ +-------+ +-------+    |
+|    | |New 5  +| |Qual 4 +| |Prop 4 +| |Neg 3  +| |Won 10+| |Lost 4+|    |
+|Deal| |$98,000 | |$154,000| |  ...   | |  ...   | |Last 6 | |Last 6 |    |
+|    | |Exp ... | |Exp ... | |        | |        | |months | |months |    |
+|Cont| |+------+| |        | |        | |        | |+-----+| |       |    |
+|    | ||Card  || |        | |        | |        | ||Card || |       |    |
+|Orgs| |+------+| |        | |        | |        | |+-----+| |       |    |
++----+---------------------------------------------------------------------+
 ```
 
 - **Header row:** the title, a chip with the number of open deals, a search box and the New deal button.
@@ -565,4 +569,19 @@ Beyond the list in `intent.md`, these were considered and left out:
 
 ## 5. Chosen mockup
 
-To be recorded after the mockups are made.
+Three mockups were made on 2026-12-06, each showing the dashboard and the pipeline with the same sample data. The product owner chose on 2026-12-06:
+
+| Part | Taken from | What it brings |
+|---|---|---|
+| Dashboard | Mockup 2, Compact rail | Revenue won across the full width, then the open pipeline with its split and stepped funnel, the deals won and lost, and follow-ups beside recent activity as tabs |
+| Pipeline | Mockup 1, Midnight sidebar | Columns tinted with their stage color, airy white cards, and a simple summary panel |
+| Sidebar | Mockup 2, Compact rail | The narrow icon rail, so the app has one shell and the six pipeline columns get more width |
+
+The two choices came with different sidebars. The rail was taken for both screens, because it belongs to the chosen dashboard and leaves the board more room.
+
+The references for the build, and for comparing the app with the design at Test:
+
+- Dashboard: `docs/mockups/2-compact-rail.html` and `2-compact-rail-dashboard.png`
+- Pipeline: `docs/mockups/4-chosen-pipeline.html` and `4-chosen-pipeline-pipeline.png`: mockup 1's pipeline with mockup 2's rail
+
+Not taken: mockup 1's dashboard, with its greeting and four figure tiles. Mockup 2's denser pipeline, with white columns and one-line cards. Mockup 3 (Midnight hero), with its dark band of figures, its funnel drawn as a funnel and its probability bars on the cards. Mockups 1 to 3 stay as the record of the options.

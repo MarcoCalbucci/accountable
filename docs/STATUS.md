@@ -7,5 +7,6 @@
 
 - `docs/spec.md` agreed: requirements, design and technical design, with the nine concerns at the top decided. Next: the mockups.
 - The brand guidelines moved from `docs/BRAND.md` into the `brand` skill, `.claude/skills/brand/SKILL.md`.
+- Three mockups of the dashboard and pipeline in `docs/mockups/`, each with a screenshot of both screens. Chosen: mockup 2's dashboard and mockup 1's pipeline, both with mockup 2's rail (`docs/spec.md` section 5). Next: `docs/plan.md`.
 
 No code yet.

@@ -1,0 +1,45 @@
+/* Brand tokens shared by the three mockups (spec section 2.1). */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --ink: #073b4c;
+  --ink-muted: #4f6d77;
+  --sea-green: #06d6a0;
+  --sea-green-text: #05775a;
+  --marigold: #ffc145;
+  --marigold-text: #8a5d00;
+  --coral: #f78c6b;
+  --coral-text: #b4472a;
+  --cerulean: #118ab2;
+  --cerulean-dark: #0b6e8f;
+  --raspberry: #ef476f;
+  --raspberry-dark: #c42850;
+  --lost-grey: #8a9ea5;
+  --sea-mist: #cdd8db;
+  --tint: #f6f9f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Instrument Sans", sans-serif; color: var(--ink); background: #d9e1e3; font-size: 14px; }
+.screen { width: 1440px; height: 900px; background: var(--page); display: flex; overflow: hidden; margin: 0 auto 40px; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.muted { color: var(--ink-muted); }
+.panel { background: var(--panel); border-radius: 12px; }
+a, .link { color: var(--sea-green-text); text-decoration: none; font-weight: 500; }
+
+.pill { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.s-new { background: var(--sea-green); color: var(--ink); }
+.s-qualified { background: var(--marigold); color: var(--ink); }
+.s-proposal { background: var(--coral); color: var(--ink); }
+.s-negotiation { background: var(--cerulean-dark); color: #fff; }
+.s-won { background: var(--ink); color: #fff; }
+.s-lost { background: var(--lost-grey); color: var(--ink); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 8px; padding: 9px 14px; font: 600 14px "Instrument Sans", sans-serif; background: var(--sea-green); color: var(--ink); }
+.search { border: 0; border-radius: 8px; padding: 9px 12px 9px 34px; width: 220px; font: 14px "Instrument Sans", sans-serif; background: var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234F6D77' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px center; color: var(--ink-muted); }
+
+.late { color: var(--raspberry-dark); font-weight: 600; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+.byhand { color: var(--marigold-text); font-weight: 600; }
+.ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }

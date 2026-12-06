@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup 3: Midnight hero</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --sea-green-light: #5eeac4; --marigold-light: #ffd27a; --raspberry-light: #ff8fa9; }
+  .side { width: 76px; background: var(--ink); color: var(--sea-mist); padding: 20px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; flex: none; }
+  .logo { font: 30px "Instrument Serif", serif; color: var(--sea-green-light); margin-bottom: 20px; }
+  .sn { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; }
+  .sn.on { background: var(--sea-green); color: var(--ink); }
+  .main { flex: 1; padding: 20px 24px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; }
+  .hero { background: var(--ink); color: var(--sea-mist); border-radius: 16px; padding: 22px 28px; display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); gap: 24px; align-items: end; }
+  .hero .date { font: 500 12px "JetBrains Mono"; letter-spacing: .08em; }
+  .hero .hello { font: 44px "Instrument Serif", serif; color: #fff; line-height: 1.1; margin-top: 4px; }
+  .hero .k { font-size: 12px; font-weight: 500; }
+  .hero .f { font: 600 28px "JetBrains Mono"; color: #fff; margin: 4px 0 2px; letter-spacing: -.02em; }
+  .hero small { font-size: 12px; }
+  .cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr 380px; gap: 14px; min-height: 0; }
+  .stack { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .p { padding: 16px 18px; }
+  h3 { font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  h3 span { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+  .funnel { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 18px; }
+  .fs { height: 96px; display: grid; place-items: center; text-align: center; line-height: 1.25; clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); }
+  .fs b { font: 600 16px "JetBrains Mono"; display: block; }
+  .fs span { font-size: 12px; font-weight: 500; }
+  .drop { font: 11px "JetBrains Mono"; color: var(--ink-muted); }
+  .fu { display: flex; gap: 10px; padding: 7px 0; align-items: flex-start; }
+  .box { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--lost-grey); flex: none; margin-top: 1px; }
+  .fu p { flex: 1; line-height: 1.35; }
+  .fu small { display: block; font-size: 12px; color: var(--ink-muted); }
+  .fu small a { font-weight: 500; }
+  .od { color: var(--raspberry-dark); font-weight: 600; }
+  .ra { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 6px 0; }
+  .ra .d { width: 26px; height: 26px; border-radius: 8px; background: var(--page); display: grid; place-items: center; }
+  .ra .d .ico { width: 13px; height: 13px; }
+  .ra .d.move { background: var(--ink); color: var(--sea-green-light); }
+  .ra small { display: block; font-size: 12px; color: var(--ink-muted); }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--ink-muted); }
+  .legend b { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+
+  /* Pipeline */
+  .phero { background: var(--ink); color: var(--sea-mist); border-radius: 16px; padding: 18px 24px; display: grid; grid-template-columns: auto auto auto auto 1fr; gap: 36px; align-items: center; }
+  .phero h1 { font: 36px "Instrument Serif", serif; color: #fff; font-weight: 400; }
+  .phero .k { font-size: 12px; font-weight: 500; }
+  .phero .f { font: 600 22px "JetBrains Mono"; color: #fff; }
+  .phero .tools { display: flex; justify-content: flex-end; gap: 10px; }
+  .phero .search { background-color: rgba(205,216,219,.14); color: var(--sea-mist); }
+  .board { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr) .85fr .85fr; gap: 12px; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .ch { background: var(--panel); border-radius: 12px; padding: 12px 14px; }
+  .ch .t { display: flex; align-items: center; gap: 8px; }
+  .ch .t .n { font: 500 12px "JetBrains Mono"; color: var(--ink-muted); flex: 1; }
+  .ch .plus { width: 24px; height: 24px; border-radius: 6px; background: var(--page); display: grid; place-items: center; }
+  .ch .plus .ico { width: 14px; height: 14px; }
+  .ch .tot { font: 600 17px "JetBrains Mono"; margin-top: 10px; }
+  .ch .exp { font: 12px "JetBrains Mono"; color: var(--ink-muted); }
+  .dc { background: var(--panel); border-radius: 10px; padding: 11px 13px; }
+  .dc b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dc .o { font-size: 12px; color: var(--ink-muted); }
+  .dc .r { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font: 12px "JetBrains Mono"; }
+  .dc .r .v { font-weight: 600; font-size: 13px; }
+  .prob { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 11px "JetBrains Mono"; }
+  .prob .track { flex: 1; height: 5px; border-radius: 3px; background: var(--page); overflow: hidden; }
+  .prob .track i { display: block; height: 100%; border-radius: 3px; }
+  .dc .late { margin-top: 6px; }
+  .dc.drag { box-shadow: 0 12px 28px rgba(7,59,76,.22); transform: translateX(14px) rotate(1.5deg); }
+  .gap { height: 64px; border-radius: 10px; background: rgba(6,214,160,.12); }
+  .all { font-size: 12px; padding: 2px 4px; }
+</style>
+</head>
+<body>
+<div class="screen" id="dashboard"></div>
+<div class="screen" id="pipeline"></div>
+<script src="data.js"></script>
+<script>
+const col = { new: "var(--sea-green)", qualified: "var(--marigold)", proposal: "var(--coral)", negotiation: "var(--cerulean)", won: "var(--ink)", lost: "var(--lost-grey)" };
+const textOn = { negotiation: "#fff", won: "#fff" };
+const side = (on) => `<nav class="side"><div class="logo">A</div>${NAV.map(([k]) => `<div class="sn ${k === on ? "on" : ""}">${icon(k)}</div>`).join("")}</nav>`;
+const g = greeting();
+
+document.getElementById("dashboard").innerHTML = side("dashboard") + `
+<main class="main">
+  <section class="hero">
+    <div><div class="date">${g.date}</div><div class="hello">${g.hello}</div></div>
+    <div><div class="k">Won this month</div><div class="f" style="color:var(--sea-green-light)">${fmt(48000)}</div><small>${fmt(26500)} less than November</small></div>
+    <div><div class="k">Open pipeline</div><div class="f">${fmt(OPEN_TOTALS.value)}</div><small>${OPEN_TOTALS.count} open deals</small></div>
+    <div><div class="k">Expected revenue</div><div class="f">${fmt(OPEN_TOTALS.expected)}</div><small>Value × probability of close</small></div>
+    <div><div class="k">Late deals</div><div class="f" style="color:var(--raspberry-light)">${LATE.length}</div><small>${fmt(LATE_VALUE)} past their close date</small></div>
+  </section>
+  <div class="cols">
+    <div class="stack">
+      <div class="panel p"><h3>Revenue won <span>Last 6 months</span></h3>${lineChart({ w: 440, h: 230, stroke: "var(--ink)", dot: "var(--sea-green-text)", fill: "rgba(6,214,160,.14)" })}</div>
+      <div class="panel p"><h3>Deals won and lost <span class="legend"><span><b style="background:var(--sea-green)"></b>Won</span><span><b style="background:var(--lost-grey)"></b>Lost</span></span></h3>${barChart({ w: 440, h: 220, won: "var(--sea-green)", lost: "var(--lost-grey)" })}</div>
+    </div>
+    <div class="panel p"><h3>Sales funnel <span>Open, and closed in the last 6 months</span></h3>
+      <div class="funnel">${FUNNEL.map((f, i) => `
+        ${i ? `<div class="drop">${Math.round((f.count / FUNNEL[i - 1].count) * 100)}% moved on</div>` : ""}
+        <div class="fs" style="width:${40 + (f.value / FUNNEL[0].value) * 60}%;background:${col[f.key]};color:${textOn[f.key] || "var(--ink)"}">
+          <div><b>${fmt(f.value)}</b><span>${f.name} · ${f.count} deals</span></div></div>`).join("")}
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel p"><h3>Follow-ups <span>7 open</span></h3>
+        ${FOLLOW_UPS.overdue.map((f) => `<div class="fu"><span class="box"></span><p>${f.text}<small><a>${f.link}</a> · <span class="od">${f.days} day${f.days > 1 ? "s" : ""} overdue</span></small></p></div>`).join("")}
+        ${FOLLOW_UPS.soon.map((f) => `<div class="fu"><span class="box"></span><p>${f.text}<small><a>${f.link}</a> · ${f.when === "Today" ? "<b>Today</b>" : "Due " + f.when}</small></p></div>`).join("")}
+      </div>
+      <div class="panel p"><h3>Recent activity</h3>
+        ${RECENT.slice(0, 2).map((r) => `<div class="ra"><span class="d ${r.type}">${icon(r.type)}</span><div>${r.text}<small><a>${r.link}</a> · ${r.when}</small></div></div>`).join("")}
+      </div>
+    </div>
+  </div>
+</main>`;
+
+const card = (d, k) => `<div class="dc"><b>${d.name}</b><div class="o">${d.org}</div>
+  <div class="r"><span class="v">${fmt(d.value)}</span><span class="muted">${d.date.replace(/, \d{4}$/, "")}</span></div>
+  ${d.prob !== undefined ? `<div class="prob"><span class="track"><i style="width:${d.prob}%;background:${col[k]}"></i></span><span class="${d.byHand ? "byhand" : ""}">${d.byHand ? "✎ " : ""}${d.prob}%</span></div>` : ""}
+  ${d.late ? `<div class="late">${icon("alert", "width:13px;height:13px")}Late · ${d.late} days</div>` : ""}</div>`;
+
+document.getElementById("pipeline").innerHTML = side("pipeline") + `
+<main class="main">
+  <section class="phero">
+    <h1>Pipeline</h1>
+    <div><div class="k">Open pipeline · ${OPEN_TOTALS.count} deals</div><div class="f">${fmt(OPEN_TOTALS.value)}</div></div>
+    <div><div class="k">Expected revenue</div><div class="f">${fmt(OPEN_TOTALS.expected)}</div></div>
+    <div><div class="k">Running late</div><div class="f" style="color:var(--raspberry-light)">${LATE.length}</div></div>
+    <div class="tools"><input class="search" value="Search deals"><button class="btn">${icon("plus")}New deal</button></div>
+  </section>
+  <div class="board">${STAGES.map((s) => {
+    const t = stageTotals(s.key);
+    const closed = s.key === "won" || s.key === "lost";
+    let cards = DEALS[s.key].map((d) => card(d, s.key));
+    if (s.key === "qualified") cards.splice(2, 0, `<div class="gap"></div>`);
+    if (s.key === "new") cards[1] = cards[1].replace('class="dc"', 'class="dc drag"');
+    return `<section class="col"><div class="ch">
+      <div class="t"><span class="pill s-${s.key}">${s.name}</span><span class="n">${t.count}</span><span class="plus">${icon("plus")}</span></div>
+      <div class="tot">${fmt(t.value)}</div><div class="exp">${closed ? "Last 6 months" : "Expected " + fmt(t.expected)}</div></div>
+      ${cards.join("")}${closed ? `<a class="all">See all in Deals</a>` : ""}</section>`;
+  }).join("")}</div>
+</main>`;
+</script>
+</body>
+</html>
