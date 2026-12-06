@@ -6,6 +6,7 @@ import type { DeleteEffect, RecordKind } from "../api/types";
 import { count } from "../lib/format";
 import styles from "./Dialog.module.css";
 import ui from "./ui.module.css";
+import { useReturnFocus } from "./useReturnFocus";
 
 /** What a delete does to the records linked to this one, in plain words, with the real counts. */
 export function describeDelete(kind: RecordKind, { kept, deleted }: DeleteEffect): string {
@@ -40,11 +41,12 @@ interface ConfirmProps {
 }
 
 function Confirm({ title, action, ready, error, onConfirm, onClose, children }: ConfirmProps) {
+  const returnFocus = useReturnFocus();
   return (
     <AlertDialog.Root open onOpenChange={(open) => !open && onClose()}>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className={styles.overlay} />
-        <AlertDialog.Content className={`${styles.dialog} ${styles.small}`}>
+        <AlertDialog.Content className={`${styles.dialog} ${styles.small}`} onCloseAutoFocus={returnFocus}>
           <div className={styles.head}>
             <AlertDialog.Title>{title}</AlertDialog.Title>
           </div>

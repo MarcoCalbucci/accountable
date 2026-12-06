@@ -122,7 +122,14 @@ export function DataTable<Row extends { id: number; name: string }>(props: Props
 
   function changeSearch(text: string) {
     // Kept in the address, so the back button and a refresh don't lose it.
-    setParams(text ? { q: text } : {}, { replace: true });
+    setParams(
+      (current) => {
+        if (text) current.set("q", text);
+        else current.delete("q");
+        return current;
+      },
+      { replace: true },
+    );
     setPagination(FIRST_PAGE);
   }
 

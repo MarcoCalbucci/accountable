@@ -24,7 +24,6 @@ def test_months(conn):
     closed(conn, "won", 400, date(2026, 11, 30))
     closed(conn, "won", 30, date(2026, 7, 1))
     closed(conn, "won", 9_000, date(2026, 6, 30))  # before the six months
-    closed(conn, "won", 9_000, date(2027, 1, 1))  # after this month
     closed(conn, "lost", 70, date(2026, 11, 2))
     closed(conn, "lost", 70, date(2026, 6, 30))
 

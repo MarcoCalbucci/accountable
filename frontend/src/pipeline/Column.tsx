@@ -22,7 +22,12 @@ interface Props {
 export function Column({ stage, deals, totals, onAdd }: Props) {
   const { setNodeRef } = useDroppable({ id: stage.key });
   return (
-    <section className={styles.column} style={{ background: STAGE_COLORS[stage.key].tint }} aria-label={stage.name}>
+    <section
+      ref={setNodeRef}
+      className={styles.column}
+      style={{ background: STAGE_COLORS[stage.key].tint }}
+      aria-label={stage.name}
+    >
       <header className={styles.columnHeader}>
         <div className={styles.columnTop}>
           <StagePill stage={stage.key} />
@@ -40,14 +45,14 @@ export function Column({ stage, deals, totals, onAdd }: Props) {
           {stage.open ? `Expected ${formatMoney(totals.expected)}` : "Last 6 months"}
         </div>
       </header>
-      <div ref={setNodeRef} className={styles.cards}>
+      <div className={styles.cards}>
         <SortableContext items={deals.map((deal) => deal.id)} strategy={verticalListSortingStrategy}>
           {deals.map((deal) => (
             <DealCard key={deal.id} deal={deal} />
           ))}
         </SortableContext>
         {!stage.open && (
-          <Link className={styles.seeAll} to={`/deals?q=${stage.name}`}>
+          <Link className={styles.seeAll} to={`/deals?show=${stage.key}`}>
             See all in Deals
           </Link>
         )}

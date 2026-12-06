@@ -7,6 +7,7 @@ from sqlalchemy import ColumnElement, Connection, delete, insert, select, update
 
 from accountable import clock
 from accountable.db import activities, contacts, deals, organizations, stage_changes
+from accountable.errors import InvalidFields
 from accountable.schemas import (
     Deal,
     DealChanged,
@@ -104,6 +105,13 @@ def _make_customer(conn: Connection, contact_id: int | None, at: datetime) -> st
     return contact["name"]
 
 
+def _check_close_date(deal: Deal) -> Deal:
+    """Once a deal is closed, its close date is when that happened. A later one would hide it from the dashboard."""
+    if not BY_KEY[deal.stage].open and deal.close_date and deal.close_date > clock.today():
+        raise InvalidFields({"close_date": "A won or lost deal can't close after today."})
+    return deal
+
+
 def create(conn: Connection, data: DealCreate, at: datetime | None = None) -> DealChanged:
     values = data.model_dump()
     check_links(conn, values)
@@ -118,7 +126,8 @@ def create(conn: Connection, data: DealCreate, at: datetime | None = None) -> De
     _place(conn, deal_id, stage.key, 0)
     conn.execute(insert(stage_changes).values(deal_id=deal_id, from_stage=None, to_stage=stage.key, changed_at=at))
     new_customer = _make_customer(conn, data.main_contact_id, at) if stage.key == "won" else None
-    return DealChanged(**dict(get(conn, deal_id)), stage_changed=False, new_customer=new_customer)
+    deal = _check_close_date(get(conn, deal_id))
+    return DealChanged(**dict(deal), stage_changed=False, new_customer=new_customer)
 
 
 def change_stage(
@@ -164,9 +173,8 @@ def change(conn: Connection, deal_id: int, data: DealUpdate, at: datetime | None
         conn.execute(
             update(deals).where(deals.c.id == deal_id, deals.c.close_date.is_(None)).values(close_date=clock.today())
         )
-    return DealChanged(
-        **dict(get(conn, deal_id)), stage_changed=to_stage.key != before["stage"], new_customer=new_customer
-    )
+    deal = _check_close_date(get(conn, deal_id))
+    return DealChanged(**dict(deal), stage_changed=to_stage.key != before["stage"], new_customer=new_customer)
 
 
 def move(conn: Connection, deal_id: int, data: DealMove) -> DealChanged:

@@ -49,6 +49,13 @@ def test_old_closed_deals_are_left_out(conn):
     assert counts(conn) == [0, 0, 0, 0, 1]
 
 
+def test_a_reopened_deal_still_counts_as_won(conn):
+    deal = make.deal(conn)
+    deals.change_stage(conn, deal.id, "won")
+    deals.change_stage(conn, deal.id, "qualified")
+    assert counts(conn) == [1, 1, 1, 1, 1]
+
+
 def test_stages_reached():
     assert stages_reached(["new", "won"]) == ("new", "qualified", "proposal", "negotiation", "won")
     assert stages_reached(["lost", "proposal"]) == ("proposal",)

@@ -69,8 +69,10 @@ export function Board({ deals, isShown, onAdd }: Props) {
 
   /** Moves the gap into another column as soon as the card is over it. */
   function dragOver({ active, over }: DragOverEvent) {
-    if (!over || !drag) return;
+    if (!drag) return;
     const id = active.id as number;
+    // Off the board, a drop changes nothing, so the gap goes back to the card's own place.
+    if (!over) return setDrag({ id, layout: saved });
     const from = stageOf(id, drag.layout);
     const to = stageOf(over.id, drag.layout);
     if (!from || !to || from === to) return;

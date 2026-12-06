@@ -31,7 +31,7 @@ export function OpenPipelinePanel({ figures }: { figures: DashboardFigures }) {
           <div className={ui.label}>Late</div>
           {pipeline.late_count ? (
             <Link
-              to="/deals?q=Late"
+              to="/deals?show=late"
               className={`${styles.figure} ${styles.late}`}
               aria-label={`${count(pipeline.late_count, "late deal")}, ${formatMoney(pipeline.late_value)}`}
             >

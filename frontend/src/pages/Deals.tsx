@@ -1,4 +1,6 @@
+import { X } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 import { useDeals } from "../api/queries";
 import type { Deal, Stage } from "../api/types";
 import { ConfirmDelete } from "../components/ConfirmDelete";
@@ -6,6 +8,7 @@ import { type Column, DataTable } from "../components/DataTable";
 import { LateChip } from "../components/LateChip";
 import { Probability } from "../components/Probability";
 import { StagePill } from "../components/StagePill";
+import ui from "../components/ui.module.css";
 import { DealForm } from "../forms/DealForm";
 import { formatDate, formatLate, formatMoney, formatPercent } from "../lib/format";
 import { findStage, useMeta } from "../lib/stages";
@@ -56,10 +59,25 @@ const makeColumns = (stages: Stage[]): Column<Deal>[] => [
   },
 ];
 
+/** The lists that the dashboard and the pipeline link to, as in /deals?show=late. */
+const FILTERS = new Map<string | null, { name: string; matches: (deal: Deal) => boolean }>([
+  ["late", { name: "Late", matches: (deal) => deal.days_late > 0 }],
+  ["won", { name: "Won", matches: (deal) => deal.stage === "won" }],
+  ["lost", { name: "Lost", matches: (deal) => deal.stage === "lost" }],
+]);
+
 export function Deals() {
   const { stages } = useMeta();
   const { data } = useDeals();
   const columns = useMemo(() => makeColumns(stages), [stages]);
+  const [params, setParams] = useSearchParams();
+  const filter = FILTERS.get(params.get("show"));
+  const rows = useMemo(() => (filter ? data?.filter(filter.matches) : data), [data, filter]);
+  const showAll = () =>
+    setParams((current) => {
+      current.delete("show");
+      return current;
+    });
   const [editing, setEditing] = useState<Deal | "new">();
   const [deleting, setDeleting] = useState<Deal>();
   return (
@@ -67,10 +85,18 @@ export function Deals() {
       <DataTable
         title="Deals"
         noun="deal"
-        rows={data}
+        rows={rows}
+        total={data?.length}
         columns={columns}
         startSortedBy="close_date"
         href={(row) => `/deals/${row.id}`}
+        filters={
+          filter && (
+            <button type="button" className={ui.quiet} aria-label={`${filter.name} only. Show all deals`} onClick={showAll}>
+              {filter.name} only <X size={15} aria-hidden />
+            </button>
+          )
+        }
         onNew={() => setEditing("new")}
         onEdit={setEditing}
         onDelete={setDeleting}

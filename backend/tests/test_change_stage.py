@@ -1,6 +1,9 @@
-from datetime import date
+from datetime import date, timedelta
+
+import pytest
 
 import make
+from accountable.errors import InvalidFields
 from accountable.schemas import DealMove, DealUpdate
 from accountable.services import contacts, deals, timeline
 from conftest import TODAY
@@ -117,3 +120,16 @@ def test_goes_to_the_top_of_its_new_column(conn):
     update(conn, make.deal(conn, "Moves"), stage="proposal")
     assert make.column(conn, "proposal") == ["Moves", "There"]
     assert make.column(conn, "new") == ["Stays"]
+
+
+def test_a_closed_deal_cannot_close_after_today(conn):
+    tomorrow = TODAY + timedelta(days=1)
+    with pytest.raises(InvalidFields) as error:
+        make.deal(conn, stage="won", close_date=tomorrow)
+    assert list(error.value.fields) == ["close_date"]
+    won = make.deal(conn, stage="won", close_date=TODAY)
+    with pytest.raises(InvalidFields):
+        update(conn, won, close_date=tomorrow)
+    # An open deal's expected date can be later. Winning the deal replaces it with today.
+    expected = make.deal(conn, close_date=tomorrow)
+    assert update(conn, expected, stage="won").close_date == TODAY

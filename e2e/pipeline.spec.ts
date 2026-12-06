@@ -105,6 +105,24 @@ test("drop below the last card of a column, and into an empty one", async ({ pag
   await expect.poll(() => order(page, "Negotiation")).toEqual(["ERP connector"]);
 });
 
+test("a card dropped off the board goes back", async ({ page }) => {
+  await page.goto("/pipeline");
+  const before = await order(page, "New");
+  const moves: string[] = [];
+  page.on("request", (request) => request.url().endsWith("/move") && moves.push(request.url()));
+  const from = (await card(page, before[0]!).boundingBox())!;
+  const proposal = (await column(page, "Proposal").boundingBox())!;
+  await page.mouse.move(from.x + 40, from.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(proposal.x + 60, proposal.y + 200, { steps: 20 });
+  await expect(column(page, "Proposal").getByText(before[0]!)).toBeAttached();
+  await page.mouse.move(proposal.x + 60, 20, { steps: 20 });
+  await expect(column(page, "New").getByText(before[0]!)).toBeAttached();
+  await page.mouse.up();
+  await expect.poll(() => order(page, "New")).toEqual(before);
+  expect(moves).toEqual([]);
+});
+
 test("move with the keyboard, and open with Enter", async ({ page }) => {
   await page.goto("/pipeline");
   await expect(cards(page, "New")).toHaveCount(5);

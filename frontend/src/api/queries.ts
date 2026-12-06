@@ -59,6 +59,13 @@ export function createQueryClient(): QueryClient {
  * screen is fetched again now, and the rest when it's next opened.
  */
 function refresh(client: QueryClient, deleted?: { area: Area; id: number }) {
+  if (deleted) {
+    // Forget the record, so going back to its page doesn't show it. Its page may still be closing:
+    // asking for the record again there would only get an error.
+    const queryKey = keys.record(deleted.area, deleted.id);
+    void client.invalidateQueries({ queryKey, refetchType: "none" });
+    client.removeQueries({ queryKey, type: "inactive" });
+  }
   return client.invalidateQueries({
     predicate: ({ queryKey }) =>
       queryKey[0] !== keys.meta[0] && !(deleted && queryKey[0] === deleted.area && queryKey[1] === deleted.id),

@@ -24,12 +24,26 @@ const cardsIn = (rects: Rects, column: ClientRect): Placed[] =>
     .filter(([id, rect]) => typeof id === "number" && middle(rect) >= column.left && middle(rect) <= column.right)
     .sort(([, a], [, b]) => a.top - b.top);
 
+/**
+ * The column under the pointer, or the nearest one between two columns. None when the pointer is beside
+ * or above the board. Below it there's only the window's edge, so that counts as the bottom of the column.
+ */
+function columnUnder(rects: Rects, { x, y }: { x: number; y: number }): Placed | undefined {
+  const all = columns(rects);
+  const isOnBoard = all.length > 0 && x >= all[0][1].left && x <= all[all.length - 1][1].right && y >= all[0][1].top;
+  if (!isOnBoard) return undefined;
+  const distance = ([, rect]: Placed) => Math.max(rect.left - x, x - rect.right, 0);
+  return all.reduce((nearest, column) => (distance(column) < distance(nearest) ? column : nearest));
+}
+
 /** The nearest card in the column the dragged card is over, or the column itself when it's empty. */
 export const detectCollision: CollisionDetection = (args) => {
-  const x = args.pointerCoordinates?.x ?? middle(args.collisionRect);
-  const column = columns(args.droppableRects)[columnIndexAt(args.droppableRects, x)];
+  const rects = args.droppableRects;
+  const column = args.pointerCoordinates
+    ? columnUnder(rects, args.pointerCoordinates)
+    : columns(rects)[columnIndexAt(rects, middle(args.collisionRect))];
   if (!column) return [];
-  const ids = new Set(cardsIn(args.droppableRects, column[1]).map(([id]) => id));
+  const ids = new Set(cardsIn(rects, column[1]).map(([id]) => id));
   const cards = args.droppableContainers.filter(({ id }) => ids.has(id));
   return cards.length > 0 ? closestCenter({ ...args, droppableContainers: cards }) : [{ id: column[0] }];
 };

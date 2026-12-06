@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 
 
@@ -111,3 +113,15 @@ def test_bad_input_names_each_field(client, area, values, fields):
     response = client.post(f"/api/{area}", json=values)
     assert response.status_code == 422
     assert response.json()["fields"] == fields
+
+
+def test_moves_at_the_same_time_keep_the_column_in_order(client):
+    ids = [client.post("/api/deals", json={"name": f"Deal {n}", "value": 1}).json()["id"] for n in range(8)]
+
+    def move(deal_id: int) -> int:
+        return client.post(f"/api/deals/{deal_id}/move", json={"stage": "proposal", "index": 0}).status_code
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        assert list(pool.map(move, ids)) == [200] * 8
+    moved = [deal for deal in client.get("/api/deals").json() if deal["stage"] == "proposal"]
+    assert sorted(deal["position"] for deal in moved) == list(range(8))

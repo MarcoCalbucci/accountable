@@ -176,7 +176,14 @@ export function DealForm({ deal, stage = "new", onClose }: Props) {
           hint={closesToday ? "Closes today." : undefined}
         >
           {(props) => (
-            <input {...props} {...register("close_date")} className={ui.input} type="date" readOnly={closesToday} />
+            <input
+              {...props}
+              {...register("close_date")}
+              className={ui.input}
+              type="date"
+              max={closed ? today : undefined}
+              readOnly={closesToday}
+            />
           )}
         </Field>
         <FormActions
