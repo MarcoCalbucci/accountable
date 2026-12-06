@@ -1,0 +1,9 @@
+# The reverse proxy. ":80" keeps it on plain HTTP, with no certificate.
+:80 {
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle {
+		reverse_proxy frontend:80
+	}
+}

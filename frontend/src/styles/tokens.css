@@ -1,0 +1,53 @@
+/* The brand, as spec section 2.1 applies it. */
+:root {
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --tint: #f6f9f9;
+  --ink: #073b4c;
+  --ink-muted: #4f6d77;
+  --grid-line: #e3eaec;
+
+  --sea-green: #06d6a0;
+  --sea-green-text: #05775a;
+  --marigold: #ffc145;
+  --marigold-text: #8a5d00;
+  --coral: #f78c6b;
+  --coral-text: #b4472a;
+  --cerulean: #118ab2;
+  --cerulean-dark: #0b6e8f;
+  --raspberry: #ef476f;
+  --raspberry-dark: #c42850;
+  --raspberry-tint: #fde3ea;
+  --lost-grey: #90a3aa;
+  --sea-mist: #cdd8db;
+
+  /* Pale fills behind the pipeline columns. */
+  --new-tint: #d7f8ee;
+  --qualified-tint: #fff1d3;
+  --proposal-tint: #fde6de;
+  --negotiation-tint: #dbeef5;
+  --won-tint: #e4eaec;
+  --lost-tint: #ebeff0;
+
+  --sans: "Instrument Sans Variable", sans-serif;
+  --serif: "Instrument Serif", serif;
+  --mono: "JetBrains Mono Variable", monospace;
+
+  --size-small: 12px;
+  --size-board: 13px;
+  --size-body: 14px;
+  --size-panel-title: 16px;
+  --size-page-title: 22px;
+  --size-figure: 30px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-panel: 12px;
+  --radius: 8px;
+  --lift: 0 10px 24px rgb(7 59 76 / 18%);
+}

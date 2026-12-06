@@ -1,0 +1,243 @@
+/* Pieces used across the app. */
+
+.panel {
+  background: var(--panel);
+  border-radius: var(--radius-panel);
+  padding: var(--space-4) 18px;
+}
+
+.panelTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--size-panel-title);
+  font-weight: 600;
+}
+
+.panelNote {
+  color: var(--ink-muted);
+  font-size: var(--size-small);
+  font-weight: 500;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.label {
+  color: var(--ink-muted);
+  font-size: var(--size-small);
+  font-weight: 500;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius);
+  padding: var(--space-2) 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button:disabled {
+  opacity: 0.5;
+}
+
+.primary {
+  composes: button;
+  background: var(--sea-green);
+  color: var(--ink);
+}
+
+.primary:hover:not(:disabled) {
+  background: #05c593;
+}
+
+.quiet {
+  composes: button;
+  background: var(--panel);
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--sea-mist);
+}
+
+/* A quiet button on a white panel, where white wouldn't show. */
+.filled {
+  composes: button;
+  background: var(--page);
+}
+
+.filled:hover:not(:disabled) {
+  background: var(--sea-mist);
+}
+
+.danger {
+  composes: button;
+  background: var(--raspberry-dark);
+  color: #fff;
+}
+
+.danger:hover:not(:disabled) {
+  background: #a92045;
+}
+
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--ink-muted);
+}
+
+.iconButton:hover {
+  background: var(--sea-mist);
+  color: var(--ink);
+}
+
+.input {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--page);
+  padding: 9px var(--space-3);
+}
+
+.input:focus,
+.input:focus-visible {
+  outline: 2px solid var(--sea-green);
+  outline-offset: 0;
+}
+
+.input:disabled {
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: var(--ink-muted);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: var(--size-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip {
+  border-radius: 999px;
+  background: var(--panel);
+  padding: 3px 10px;
+  font-family: var(--mono);
+  font-size: var(--size-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.late {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--raspberry-dark);
+  font-size: var(--size-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lateChip {
+  composes: late;
+  border-radius: 999px;
+  background: var(--raspberry-tint);
+  padding: 2px 8px;
+}
+
+.byHand {
+  color: var(--marigold-text);
+  font-weight: 600;
+}
+
+.segments {
+  display: inline-flex;
+  gap: 4px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 3px;
+}
+
+.onPanel {
+  background: var(--page);
+}
+
+.segment {
+  flex: 1;
+  border-radius: 6px;
+  padding: 5px 12px;
+  color: var(--ink-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.segment:hover {
+  color: var(--ink);
+}
+
+.segment[aria-pressed="true"],
+.segment[data-state="active"] {
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.onPanel .segment[aria-pressed="true"],
+.onPanel .segment[data-state="active"] {
+  background: var(--panel);
+}
+
+.checkbox {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  appearance: none;
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1.5px var(--ink-muted);
+  cursor: pointer;
+}
+
+.checkbox:hover {
+  background: var(--new-tint);
+}
+
+.checkbox:checked {
+  background: var(--sea-green-text);
+  box-shadow: none;
+}
+
+.checkbox:checked::after {
+  width: 5px;
+  height: 9px;
+  margin-bottom: 2px;
+  transform: rotate(45deg);
+  box-shadow: 2px 2px 0 #fff;
+  content: "";
+}

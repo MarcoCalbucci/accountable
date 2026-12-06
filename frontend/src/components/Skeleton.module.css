@@ -1,0 +1,22 @@
+.block {
+  border-radius: var(--radius-panel);
+  background: #e4ebed;
+  animation: breathe 1.4s ease-in-out infinite alternate;
+}
+
+.page {
+  display: grid;
+  gap: 14px;
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+  }
+}

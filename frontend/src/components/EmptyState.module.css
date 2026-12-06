@@ -1,0 +1,22 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+.empty p {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.small {
+  padding: var(--space-4);
+}
+
+.small p {
+  color: var(--ink-muted);
+  font-size: 18px;
+}

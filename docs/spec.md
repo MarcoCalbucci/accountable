@@ -245,7 +245,7 @@ Contacts also have a status filter: All, Lead, Qualified or Customer, each with 
 | `cerulean-dark` | `#0B6E8F` | Cerulean as text, and behind small white text |
 | `raspberry` | `#EF476F` | Alerts only: Late, Overdue |
 | `raspberry-dark` | `#C42850` | Alert text, and Delete buttons behind white text |
-| `lost-grey` | `#8A9EA5`, Midnight text | Lost, taken from Midnight |
+| `lost-grey` | `#90A3AA`, Midnight text | Lost, taken from Midnight. Lightened at the build from `#8A9EA5`, where Midnight text only reached 4.3:1 |
 | `sea-mist` | `#CDD8DB`, Midnight text | Lead status, quiet fills |
 
 Every text color is checked at the build for 4.5:1 on its background.

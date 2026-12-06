@@ -1,0 +1,40 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 38px;
+  margin-bottom: 14px;
+}
+
+.header h1 {
+  overflow: hidden;
+  font-size: var(--size-page-title);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.search {
+  position: relative;
+  width: 220px;
+}
+
+.search svg {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search input {
+  background: var(--panel);
+  padding-left: 34px;
+}

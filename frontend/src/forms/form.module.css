@@ -1,0 +1,132 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.required {
+  color: var(--raspberry-dark);
+}
+
+.hint {
+  color: var(--ink-muted);
+  font-size: var(--size-small);
+}
+
+.error {
+  color: var(--raspberry-dark);
+  font-size: var(--size-small);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.actions .error {
+  flex: 1;
+}
+
+.affix {
+  position: relative;
+}
+
+.affix > span {
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  color: var(--ink-muted);
+}
+
+.affix > input {
+  padding-left: 26px;
+}
+
+.affix > .after {
+  right: 12px;
+  left: auto;
+}
+
+.affix > .after + input {
+  padding-left: 12px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+}
+
+.trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trigger svg {
+  flex: none;
+}
+
+.options {
+  z-index: 8;
+  width: var(--radix-select-trigger-width);
+  max-height: min(320px, var(--radix-select-content-available-height));
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: var(--space-1);
+  box-shadow: var(--lift);
+}
+
+.option {
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.option[data-highlighted] {
+  outline: none;
+  background: var(--new-tint);
+}
+
+.option[data-state="checked"] {
+  font-weight: 600;
+}
+
+.group {
+  padding: var(--space-2) 10px var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--size-small);
+  font-weight: 600;
+}

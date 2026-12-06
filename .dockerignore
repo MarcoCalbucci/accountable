@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/__pycache__
+.venv
+.env
+.git
+.claude
+assets
+community_contributions
+course
+data
+docs
+e2e
+test-results
+playwright-report

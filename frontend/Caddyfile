@@ -1,0 +1,6 @@
+# Serves the built app, inside the Compose network only.
+:80 {
+	root * /srv
+	try_files {path} /index.html
+	file_server
+}

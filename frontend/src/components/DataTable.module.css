@@ -1,0 +1,115 @@
+.panel {
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Stuck to the top of the scrolling page, which has 22px of padding above it. */
+.table th {
+  position: sticky;
+  top: -22px;
+  z-index: 1;
+  background: var(--panel);
+  padding: 12px 10px 8px;
+  text-align: left;
+}
+
+.table td {
+  max-width: 260px;
+  overflow: hidden;
+  padding: 9px 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table td:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.table td:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--tint);
+}
+
+.table tbody tr:hover {
+  background: #e6f4f1;
+}
+
+.name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.table .right {
+  text-align: right;
+}
+
+.table td.right {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-muted);
+  font-size: var(--size-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sort:hover,
+.sorted {
+  color: var(--ink);
+}
+
+.table .rowActions {
+  width: 76px;
+  text-align: right;
+}
+
+.pages {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2) var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--size-small);
+}
+
+@media (max-width: 1400px) {
+  .table th,
+  .table td {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .table td {
+    max-width: 190px;
+    font-size: 13px;
+  }
+
+  .table td.right {
+    max-width: none;
+    font-size: 12px;
+  }
+
+  .table .rowActions {
+    width: 70px;
+  }
+}
