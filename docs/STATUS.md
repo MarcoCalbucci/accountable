@@ -6,5 +6,6 @@
 - `docs/TECH_STACK.md` updated: the app runs with Docker Compose (backend, frontend, Caddy on port 80).
 
 - `docs/spec.md` agreed: requirements, design and technical design, with the nine concerns at the top decided. Next: the mockups.
+- The brand guidelines moved from `docs/BRAND.md` into the `brand` skill, `.claude/skills/brand/SKILL.md`.
 
 No code yet.

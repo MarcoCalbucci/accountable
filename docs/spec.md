@@ -1,6 +1,6 @@
 # Spec: the Accountable MVP
 
-This spec turns `docs/intent.md` into requirements and a design that `docs/plan.md` can be built from. If the two disagree, intent.md wins, except where a concern below has been decided otherwise. The look follows `docs/BRAND.md`; the mockups will settle the details, and the chosen one will be recorded at the end.
+This spec turns `docs/intent.md` into requirements and a design that `docs/plan.md` can be built from. If the two disagree, intent.md wins, except where a concern below has been decided otherwise. The look follows the brand skill (`.claude/skills/brand/SKILL.md`); the mockups will settle the details, and the chosen one will be recorded at the end.
 
 ## Concerns
 
